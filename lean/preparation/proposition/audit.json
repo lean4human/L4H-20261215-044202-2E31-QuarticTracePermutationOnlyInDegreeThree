@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "可在 e=3 取任一 64 元域，e=4 取任一 256 元域。其他阶的有限域在相应 e 下因基数前提为假而无求值分类义务。",
+      "clause": "field",
+      "conclusion": "对所有合格 K 同时成立置换分类，且原题的标准模型与任意同阶实现得到相同结果。",
+      "definitions": "Field 给出系数与求值所在的域，Fintype 给出它的有限枚举。有限域唯一性说明任意同阶 K 同构于 F_{4^e}。域同构保持 0、1、加法、乘法和自然数幂，所以对应的求值函数互相共轭，双射性在任意有限域模型及其小类型代表之间保持。",
+      "dependencies": "原题第 1 页的置换定义和第 17 页的 F_{q^e} 按有限域同构解释。Lean 的 Field、Fintype 和域上的多项式求值表达相同的底域和定义域。",
+      "hypotheses": "K 必须是域且有限，并满足后续基数前提。四元子域和特征二由基数推出。题目未额外指定生成元、嵌入、坐标、基或域的具体构造。",
+      "nonvacuity": "每个 e≥3 的 4^e 都是素数幂，所以有同阶有限域。e=3 的 64 元域可显式取 F₂[X]/(X⁶+X+1)。",
+      "quantifiers": "原题对每个合格的 e 在 F_{q^e} 上问置换条件。冻结式逐个量化 K 及其 Field、Fintype 实例，然后对 e 量化。两个全称量词交换顺序后仍要求同一批满足基数前提的 (K,e)，一次求值使用同一 K。",
+      "scope_and_credit": "原问题及域范围归 Fernando、Kousik。固定 Trureturing 第 397、414–416 行对任一同阶域给出结论。 https://arxiv.org/pdf/2606.01037v1#page=17 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L397-L416",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=0,1,2 的蕴含前件为假。e=3 是首个有效值，e−2=1 且 e−1=2。e=4 是首个被排除的有效值。e=9 与 e=11 分别是小奇数分支上端与大奇数分支下端。",
+      "clause": "degree",
+      "conclusion": "每个合格 e 都须判定双射性，e=3 时成立，所有较大的次数都给出不双射。",
+      "definitions": "e 是相对 F₄ 的扩张次数。F_{4^e} 对四元子域的维数为 e。正整数在此范围和满足 2<e 的自然数一一对应。",
+      "dependencies": "2<e 保证 Target 中的自然数减法 e−2、e−1 精确对应纸面的整数差。固定定理的奇偶划分覆盖全部 e>2。",
+      "hypotheses": "唯一直接的次数限制是 2<e。奇偶性及 e≥11 用于证明内部分支，量化时也包括偶数以及小奇数。没有上界。",
+      "nonvacuity": "e=3、4、5、7、9、11 都有对应阶的有限域，跨过全部证明分支的边界。",
+      "quantifiers": "e 为全称参数，限制在大于二的整数。Lean 在自然数上加同一严格下界，对应 e=3,4,5,… 全体。",
+      "scope_and_credit": "原文第 17 页第 6.2 题和 Target 第 14–15 行的范围一致。附表 e≤6 是表格范围。 https://arxiv.org/pdf/2606.01037v1#page=17 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L414-L439",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=3 时要求 64 个元素，e=4 时要求 256 个元素。若 |K|=4^e，则对每个 x 都有 x^{4^e}=x，包含 x=0。",
+      "clause": "base-and-cardinality",
+      "conclusion": "在选定次数上，三项多项式求值的自映射确以同一 4^e 元域为源和靶。",
+      "definitions": "Fintype.card K 是 K 的元素个数，等式右侧是自然数幂。4^e=2^{2e}，域的特征为 2，故四次幂是 Frobenius 自同构的一次迭代，并有唯一四元子域。Target 第 6 行的 4^i 也是原题固定的基数 q。",
+      "dependencies": "基数保证特征二和有限域幂恒等式。上游第 86–102 行据此推出 Frobenius 化简所需事实。",
+      "hypotheses": "必须恰有 4^e 个元素。仅有特征二或仅有四元子域不足以替代对应 e 的等式。",
+      "nonvacuity": "F₆₄ 可用于 e=3，F₂₅₆ 可用于 e=4。每个更大的合格 e 同样可用标准有限域。",
+      "quantifiers": "对每个 K 和每个 e 施加确切等式 |K|=4^e。q 固定等于 4，没有额外的 q 量词。",
+      "scope_and_credit": "原文 q=4 与 F_{q^e}、README 第 15 行以及 Target 第 6、15 行一致。 https://arxiv.org/pdf/2606.01037v1#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=3 时四个位置连续，n=1+4+16+128=149。e=4 时 n=1+16+64+512=593，允许中间数字为零。e=2 被题设排除。",
+      "clause": "family-index",
+      "conclusion": "冻结式逐个 e 判定这个指定的显式多项式。原文的下标恒等式将同一个判定传回 g_{n,4}。",
+      "definitions": "原题 n=1·q^0+1·q^{e−2}+1·q^{e−1}+2·q^e。代入 q=4 即 README 的 n。原文给出该族成员等于三项显式式子，所以 Lean 用依赖 e 的 fk62Polynomial 直接选中该成员。",
+      "dependencies": "原文第 1 页式 (1.1) 定义一般 g_{n,q}。使用第 17 页给定的同一多项式表示即可对照 Target 第 8–11 行。",
+      "hypotheses": "对于 e>2，四个位置 0、e−2、e−1、e 互不相同，系数 1、1、1、2 是有效四进制数字。",
+      "nonvacuity": "附表第 20 页对 e=3 列 n=149、从低位起数字 1,1,1,2，且该行标为 Question 6.2。",
+      "quantifiers": "固定 e 后，n 由 e 唯一确定。n 是族的下标，变量 X 是所列多项式的自变量。",
+      "scope_and_credit": "原论文第 6.2 题提供族下标和显示恒等式。附表明确给出其中一个实例。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j=0 给空和 0。j=1 给 X，因为 4^0=1。j=2 给 X+X^4。j=e 的求值是全相对迹，j=e−1 是截去末项的和。",
+      "clause": "trace-sum",
+      "conclusion": "符号 S_j 与 fk62Trace K j 给出相同的多项式。求值得到相同的有限幂和。",
+      "definitions": "原文第 2 节用 k 表示长度。Lean 的 Finset.range j 恰给出 0≤i<j 的自然数，Polynomial.X 是不定元，多项式系数均为 1。代 q=4 后每项指数为 4^i。",
+      "dependencies": "原文第 3 页第 2 节提供定义。Target 使用多项式自然数幂和有限和。上游第 35–36、57–67 行的多项式定义及求值迹具有同一求和范围。",
+      "hypotheses": "定义仅需域结构和自然数长度。解释 S_e 的求值为到 F₄ 的域迹时另用 |K|=4^e。",
+      "nonvacuity": "e=3 时求值使用 S₂=X+X⁴ 与 S₃=X+X⁴+X¹⁶。",
+      "quantifiers": "定义对每个非负整数 j，把 i 从 0 到 j−1 的项各取一次。题式采用 j=e−1、e、2。",
+      "scope_and_credit": "迹和定义和置换问题的用法由 Fernando、Kousik 的原文给出。 https://arxiv.org/pdf/2606.01037v1#page=3 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L35-L67",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=3 时首项为 S₂S₃。x=0 给零。x=1 时两段长度相邻，特征二下积为零。",
+      "clause": "first-summand",
+      "conclusion": "原题、README、中英登记及上游多项式的首项与 Target 第 9 行精确对应，求值后是 S_{e−1}(x)S_e(x)。",
+      "definitions": "第一个因子为长 e−1 的和，第二个为长 e 的和。Lean 的乘法在 Polynomial K 中进行。",
+      "dependencies": "使用迹和条款和多项式求值保持乘法。",
+      "hypotheses": "e≥3 保证两段都非空且和长与纸面相同。",
+      "nonvacuity": "在 F₆₄ 取 x 使 S₃(x)=1 且 x≠1，例如在迹为一的 16 个元素中选一个非 1 元素。S₂(x)=1+x^{16}≠0，所以首项可非零。",
+      "quantifiers": "对每个合格的 e 和 K，第一项使用相同输入 X 计算两段和，再相乘。",
+      "scope_and_credit": "原文第 17 页首项。固定上游第 40 行也是同一乘积。 https://arxiv.org/pdf/2606.01037v1#page=17 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L35-L42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=3 时是 S₂⁴S₂=S₂⁵，e=4 时是 S₂¹⁶S₃。x=1 时 S₂(1)=0 而该次幂指数始终为正。",
+      "clause": "second-summand",
+      "conclusion": "Target 第 10 行与纸面中项在幂和乘积的作用域上一致。取 z=x^{4^{e−2}} 后这一项求值为 (z+z⁴)S_{e−1}(x)。",
+      "definitions": "括号内的 4^(e−2) 是自然数幂，外层对整个 S₂ 作该次多项式幂。S₂=X+X⁴，在特征二中 S₂^{4^{e−2}}=X^{4^{e−2}}+X^{4^{e−1}}。",
+      "dependencies": "同阶有限域中的四次幂可迭代且保持加法，求值保持多项式乘法及幂。上游第 112–122 行也给出相同化简。",
+      "hypotheses": "q=4，e−2≥1，e−1≥2。Frobenius 解释用由基数推出的特征二。",
+      "nonvacuity": "F₆₄ 中选 x∉F₄，有 S₂(x)≠0，所以 e=3 时这个因子乘积可以非零。",
+      "quantifiers": "对每个合格的 e、K，先在同一个 X 上取长二的和并取 4^{e−2} 次幂，再乘长 e−1 的和。",
+      "scope_and_credit": "原文第 17 页的中项在 S₂ 上嵌套指数 q^{e−2}。 https://arxiv.org/pdf/2606.01037v1#page=17 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L112-L122",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时项为零。x=1 时 S_e(1)=e·1，奇数 e 时平方为一，偶数 e 时平方为零。",
+      "clause": "third-summand",
+      "conclusion": "Target 第 11 行的平方项与原题及上游完全相同，随前两项相加。",
+      "definitions": "指数 2 为固定自然数，作用于整个 S_e。求值的结果是 S_e(x)^2，并落在 K 的四元子域中。",
+      "dependencies": "多项式求值保持平方，S_e(1) 的奇偶计算使用特征二。",
+      "hypotheses": "多项式平方仅依赖域结构。求值落在子域使用基数假设。",
+      "nonvacuity": "对 e=3、x=1，前三项分别为 0、0、1，故多项式值为一。对任何 e，x=0 的全式值为零。",
+      "quantifiers": "每个合格的 e、K 的第三项对同一长度 e 的 S_e 在相同输入上取平方。",
+      "scope_and_credit": "原文第 17 页末项与上游第 42 行一致。 https://arxiv.org/pdf/2606.01037v1#page=17 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L39-L42",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "e=4 时 0 与 1 均映到 0 且彼此不同。e=3 的正分支覆盖所有 64 个元素。",
+      "clause": "permutation",
+      "conclusion": "一个碰撞足以排除双射。给出左逆能证明单射，进而在本题域上得到双射。",
+      "definitions": "原文第 1 页把 permutation polynomial 定义为诱导映射为置换。Polynomial.eval 是从同一 K 到 K 的求值函数，Function.Bijective 包括单射和满射。",
+      "dependencies": "原文的置换定义、Mathlib 的有限类型单射与双射等价，以及多项式求值保持三项式的运算。",
+      "hypotheses": "Fintype K 使有限集合自映射的单射等价于双射。输入和输出都使用整个 K，也包括零。",
+      "nonvacuity": "在 F₂[X]/(X⁶+X+1) 中独立核算 e=3 的 64 个原式求值，查得 64 个不同输出。任意 64 元域也由上游的统一左逆处理。",
+      "quantifiers": "固定合格的 (K,e) 后，以 K 中每个 x 为输入，要求 K 中每个 y 由唯一 x 取到。",
+      "scope_and_credit": "原文第 1 页给定义。Trureturing 第 344–347、414–439 行给相应双射论证。 https://arxiv.org/pdf/2606.01037v1#page=1 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L412-L439",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正例最小为 e=3，最小反例为 e=4。九与十一之间的 e=10 已由偶数情形覆盖。e=11 进入无上界的奇数分支。",
+      "clause": "exact-classification",
+      "conclusion": "反向在 e=3 使用任意 64 元域上的左逆。正向排除每个偶数 e>2、e=5,7,9 及每个奇数 e≥11。这四类连同 e=3 覆盖合法次数。",
+      "definitions": "右侧 e=3 是次数等式。上游第 414–416 行同样是 Function.Bijective (displayedPolynomial K e).eval ↔ e=3，第 35–42 行的多项式展开与 Target 逐项同形。",
+      "dependencies": "上游用 z=x^{4^{e−2}} 作双射变量替换，把求值化为 zS_e(z)+z⁵+z⁸。三次用左逆，偶数用零一碰撞，小奇数用二元多项式证书，大奇数调用导入的 reduced_collision_of_odd_ge_eleven。此处对固定声明及其适用范围作静态核对。",
+      "hypotheses": "上游公开定理的前提为 Field K、Fintype K、自然数 e、2<e、|K|=4^e，均由目标提供。库中的特征二、周期性和碰撞分支前提在定理内部取得。",
+      "nonvacuity": "独立核对 3 次左逆模 X⁶⁴+X 的恒等式，以及 5、7、9 次的模数不可约与碰撞余式。附表 149 行是正分支中的一个实例。",
+      "quantifiers": "对每一合格 (K,e) 同时断言双射推出 e=3，及 e=3 推出双射。",
+      "scope_and_credit": "找到次数条件是 Fernando、Kousik 的提问。完整等价取自固定 Trureturing 声明，原论文附表的三次扩张一行用作普通实例引文。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L412-L439",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c2766f0bd3330399d1f3bf91e2c312328e12616552ba8537779b20fda298718",
+  "repository": "lean4human/L4H-20261215-044202-2E31-QuarticTracePermutationOnlyInDegreeThree",
+  "reviewer_operation": "site-review-SCzR2IkDhdU0F-GYJUtsbtOgDanKDNGmx6d-ptPSUO4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本次复核沿用原简报指定的固定材料。Fernando–Kousik PDF 共 21 页，SHA-256 为 15b0306d11181b8a22f2a2289d28c77f561aebdb7b708ceaf6bbaa001b7f3bfd。固定 He PDF 共 14 页，SHA-256 为 4cac179bb62f0eb8c15983ac50ccee2c9f5ce9bd26d0f0753d0a4e557c066c69。以 pdftotext -layout 重新抽取两份 PDF，所得文本分别与相应固定 TXT 字节一致。原评审回执所指 evidence.json 的 SHA-256 与回执一致，数学条款与固定来源重新对照后保留，十组逐字锚点重新取自修订 7 的 README 和 Target。\n\n固定原文 PDF 首页及 XMP 确认题名 A further study of polynomial g_n,q over finite fields，首页把 n,q 排为 g 的下标，列出 Neranga Fernando 和 Bhitali Kousik，并印有 arXiv:2606.01037v1 [math.NT] 31 May 2026。固定 He PDF 第 13 页参考文献 [1] 复现同一题名与版本。README 第 5 行的英文按大小写风格转录题名全词及下标，第 29 行给出忠实中文译名并保留相同下标。 https://arxiv.org/pdf/2606.01037v1#page=1\n\n站点以 formula_in_plain_text 约束来源字段。README 第 11、35 行与管理端两种语言的来源字段都使用原作者、arXiv 精确版次、首页日期、DOI 10.48550/arXiv.2606.01037 和第 6.2 题的纯文本标识。DOI 后缀对应同一 arXiv 记录，v1 由版本字段及实际 PDF 链接固定。两条论文引文的中英 citation 也为纯文本，分别由各自的 locator 和 URL 指明 PDF 第 17、20 页。 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20\n\n把冻结 README 的实际段落及管理端双语题面和假设用 Pandoc GFM 数学解析后交给 KaTeX 0.18.10 严格渲染，核对生成的 HTML 和 MathML。四组题面均生成以 g 为底、完整 n,q 为下标的 msub 及对应 HTML 下标排版，题名正文保留原词或对应译词。g 的 n,4 下标、S 的下标、中项 S₂(X) 的两层幂和 e=3 也正确渲染。独立检查管理端每种语言生成的 12 个行内公式和两种语言来源中的纯文本，渲染出的两组引文 href 均保持固定版本、页码及 Trureturing 行号。本次渲染证据取自本地 HTML 和 MathML。\n\n固定原文的印刷及 PDF 第 17 页第 6.2 题给出 q=4、e>2、n=1+4^{e−2}+4^{e−1}+2·4^e 及三项式，问 “Find conditions on e for which g_{n,q} is a PP of F_{q^e}.” 引句中的数学下标用行内记法转写。第 1 页给出置换多项式定义及 g 的定义式，第 3 页给出 S_j 及 S₀=0。README 第 5、29 行和管理端两种语言都把该提问归给 Fernando 与 Kousik，第 7、31 行把完整等价归给固定 Trureturing 定理。中文的任意有限域、求值双射和当且仅当覆盖同一数学范围。 https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=3 https://arxiv.org/pdf/2606.01037v1#page=17\n\n固定原文印刷及 PDF 第 20 页附录表一中，Question 6.2 一行给出 e=3、n=149 和四进制数字 1,1,1,2。按第 2 页 desirable 的定义，这是 e≤6 且 w₄(n)>4 的表格中的一个正例。管理端第 17 页引文的 origin 记录原问作者及 2026 年，第 20 页实例登记为普通引文。唯一的 prior-solution 指向固定 Trureturing 声明。README 第 23 行与管理端 priorCredit 逐字相符。 https://arxiv.org/pdf/2606.01037v1#page=2 https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L412-L439\n\nHe 的 Trace fibers and exact permutation criteria for exponent families 的第 3–6 节及定理 1–4 分别处理 Fernando–Kousik 第 6.4、6.1、6.3、3.7 题。其 PDF 第 8 页小节 6.2 “A curve of collisions” 属第 3.7 题的 4289 族，取 n=1+3·4^{e−2}+4^{e+1}，对应分类为 e=5。该书面材料的文献 [1] 独立印证书目题名，管理登记的本题完整判据来自固定 Trureturing 声明。\n\n管理端内部编号为 6b20c51a2b3d673d08892e31，永久题号为 L4H-20261215-044202-2E31-QuarticTracePermutationOnlyInDegreeThree。管理快照和审核坐标的 revision 都为 7，publishedRevision 为 1。review-context 的状态为 awaiting_review。README、Target 和管理出版目录 URL 都固定于提交 83cd0aadc5046193b55ff9cf9ea38430647317a8。README 的英文标题、题面、来源及假设分别与管理内容、英文翻译和预览逐字一致，中文题面与来源也逐字匹配。两种语言的题面及假设中数学片段按顺序完全一致。管理 leanStatement 与 Target.lean 逐字节相同，含末尾换行，SHA-256 为 c17a9ff6883963de88f7fc8587b3e94ec0438219bf4fb27ee30e1a9d8778cfaf，与审核坐标一致。预览引用的 citation、locator、url 和适用的 role 与管理内容一致。\n\n固定 upstream.lean 的 SHA-256 为 a0c121b2a385121b93d5a5695278d5d725f5f9b6fff5379cea289eb2afb025c2。上游第 35–42 行和 Target 第 5–11 行的迹和及三项式定义体相同，迹和长度参数分别写作 m、j。上游第 397 行引入所需实例，第 414–416 行的前提及双射等价式与目标一致。固定证明候选 SHA-256 为 3d1edd22f1df3cbeb260059a2951e855b504a58c85a7158640d6735f244216f5，第 1 行 pin 与引文提交相同，第 2、3 行导入 Target 与上游模块，同目录 Target 与冻稿逐字节一致。候选给出 wishpool_solution : wishpool_target_prop，引入 K、Field、Fintype、e 和两个假设，change 展开同一多项式定义后得到上游的求值类型。上游 Type* 可实例化到冻结目标的 Type，两个类型类实例沿用局部实例，K 和 e 从目标及参数推断。静态复核支持候选，依赖解析和正式 Lean 核验交给题仓 CI。 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L35-L42 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L397-L439\n\n对固定上游证明，置 z=x^{4^{e−2}}、T=S_e(z)=S_e(x)。三项求值分别为 (T+z⁴)T、(z+z⁴)(T+z⁴) 和 T²，在特征二合为 zT+z⁵+z⁸。Frobenius 替换为双射。偶数 e 的 0、1 同映到 0。e=3 时化为 z²+z⁸+z¹⁷，重新用二元多项式算术核对了固定左逆的九个指数 2、8、14、20、26、32、35、41、44，代入后模 X⁶⁴+X 的余式为 X，另核对了 64 元域的 64 个不同原式求值。e=5、7、9 时重验模数 0x409、0x4021、0x40009 的不可约性及约化碰撞，把约化输入做 16 次幂得到原式碰撞 (0x25,0x33c)→0x251、(0x30d7,0x209c)→0x28ce、(0x2512c,0x1488)→0x3fe68。源码通过有限域嵌入将证书运到任意同阶 K。对其余奇数，核对导入定理调用的下界 11、奇性与域阶前提。最终等价证明穷尽所有 e>2。 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L112-L439",
+  "source_digest": "9fb7ee91a2fc6e1f10a140ff050aed613f31d0da14f245780b46239c76c2cbc4",
+  "target_id": "proposition"
+}
