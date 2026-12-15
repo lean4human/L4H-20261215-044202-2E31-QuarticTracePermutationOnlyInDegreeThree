@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "c17a9ff6883963de88f7fc8587b3e94ec0438219bf4fb27ee30e1a9d8778cfaf",
       "source": {
-        "revision": "8a1eab24a76b07c080223f5f45c0950b1fa341e3",
+        "revision": "edbe3c9cd8c69f6e1ca73466828adee33bf61dba",
         "path": "README.md",
-        "sha256": "237b00b8a63a9281cdbfe78e6b81c4f2882e49448a59039806ccfef22b6eff8d",
+        "sha256": "2469ffb6513d22a6cccacc068fbee7fc69a4cfac6d66ffbb20b16d7d7ae23378",
         "authors": [
           "Neranga Fernando",
           "Bhitali Kousik"
@@ -27,12 +27,12 @@
       },
       "reading": {
         "en": {
-          "statement": "Prove that for every such degree and field the polynomial $g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ permutes $K$ if and only if $e=3$.",
+          "statement": "Fernando and Kousik ask which extension degrees make the displayed polynomial a permutation of the field.\n\nThe pinned Trureturing theorem gives the following classification. For every such degree and field the polynomial $g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ permutes $K$ if and only if $e=3$.",
           "title": "Fernando–Kousik Question 6.2 on quartic trace permutations",
           "value": "The target verifies both directions of the classification for every field of the stated order."
         },
         "zh": {
-          "statement": "证明对每个这样的次数和有限域，$g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ 在 $K$ 上的求值为双射，当且仅当 $e=3$。",
+          "statement": "Fernando 与 Kousik 问所列多项式在哪些扩张次数下是置换多项式。\n\n固定版本的 Trureturing 定理给出下面的完整判据。 对每个这样的次数和有限域，$g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ 在 $K$ 上的求值为双射，当且仅当 $e=3$。",
           "title": "Fernando–Kousik 第 6.2 题 四元迹多项式的置换次数",
           "value": "目标对给定阶的每个有限域验证置换分类的两个方向。"
         }
