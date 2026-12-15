@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-044202-2E31-QuarticTracePermutationOnlyInDegreeThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c17a9ff6883963de88f7fc8587b3e94ec0438219bf4fb27ee30e1a9d8778cfaf",
+      "source": {
+        "revision": "8a1eab24a76b07c080223f5f45c0950b1fa341e3",
+        "path": "README.md",
+        "sha256": "237b00b8a63a9281cdbfe78e6b81c4f2882e49448a59039806ccfef22b6eff8d",
+        "authors": [
+          "Neranga Fernando",
+          "Bhitali Kousik"
+        ],
+        "locator": "Question 6.2, printed and PDF page 17, complete question and displayed polynomial",
+        "prior_credit": "Neranga Fernando and Bhitali Kousik posed the question. The original table records the degree-three example. The fixed Trureturing declaration gives the full equivalence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that for every such degree and field the polynomial $g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ permutes $K$ if and only if $e=3$.",
+          "title": "Fernando–Kousik Question 6.2 on quartic trace permutations",
+          "value": "The target verifies both directions of the classification for every field of the stated order."
+        },
+        "zh": {
+          "statement": "证明对每个这样的次数和有限域，$g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ 在 $K$ 上的求值为双射，当且仅当 $e=3$。",
+          "title": "Fernando–Kousik 第 6.2 题 四元迹多项式的置换次数",
+          "value": "目标对给定阶的每个有限域验证置换分类的两个方向。"
+        }
+      }
+    }
+  }
 }
