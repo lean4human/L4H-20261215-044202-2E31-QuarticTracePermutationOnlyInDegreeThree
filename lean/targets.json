@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "c17a9ff6883963de88f7fc8587b3e94ec0438219bf4fb27ee30e1a9d8778cfaf",
       "source": {
-        "revision": "edbe3c9cd8c69f6e1ca73466828adee33bf61dba",
+        "revision": "83cd0aadc5046193b55ff9cf9ea38430647317a8",
         "path": "README.md",
-        "sha256": "2469ffb6513d22a6cccacc068fbee7fc69a4cfac6d66ffbb20b16d7d7ae23378",
+        "sha256": "9fb7ee91a2fc6e1f10a140ff050aed613f31d0da14f245780b46239c76c2cbc4",
         "authors": [
           "Neranga Fernando",
           "Bhitali Kousik"
@@ -27,12 +27,12 @@
       },
       "reading": {
         "en": {
-          "statement": "Fernando and Kousik ask which extension degrees make the displayed polynomial a permutation of the field.\n\nThe pinned Trureturing theorem gives the following classification. For every such degree and field the polynomial $g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ permutes $K$ if and only if $e=3$.",
+          "statement": "In *A further study of polynomial* $g_{n,q}$ *over finite fields*, Fernando and Kousik ask which extension degrees make the displayed polynomial a permutation of the field.\n\nThe pinned Trureturing theorem gives the following classification. For every such degree and field the polynomial $g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ permutes $K$ if and only if $e=3$.",
           "title": "Fernando–Kousik Question 6.2 on quartic trace permutations",
           "value": "The target verifies both directions of the classification for every field of the stated order."
         },
         "zh": {
-          "statement": "Fernando 与 Kousik 问所列多项式在哪些扩张次数下是置换多项式。\n\n固定版本的 Trureturing 定理给出下面的完整判据。 对每个这样的次数和有限域，$g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ 在 $K$ 上的求值为双射，当且仅当 $e=3$。",
+          "statement": "在《有限域上多项式 $g_{n,q}$ 的进一步研究》中，Fernando 与 Kousik 问所列多项式在哪些扩张次数下是置换多项式。\n\n固定版本的 Trureturing 定理给出下面的完整判据。 对每个这样的次数和有限域，$g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ 在 $K$ 上的求值为双射，当且仅当 $e=3$。",
           "title": "Fernando–Kousik 第 6.2 题 四元迹多项式的置换次数",
           "value": "目标对给定阶的每个有限域验证置换分类的两个方向。"
         }
