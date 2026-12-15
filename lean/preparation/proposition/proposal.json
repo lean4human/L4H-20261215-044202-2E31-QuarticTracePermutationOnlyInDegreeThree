@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "let $K$ be any finite field of order $4^e$",
+      "id": "field",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $e>2$ be an integer",
+      "id": "degree",
+      "lean_fragment": "(e : ℕ),\n    2 < e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q=4$, let $e>2$ be an integer, and let $K$ be any finite field of order $4^e$.",
+      "id": "base-and-cardinality",
+      "lean_fragment": "Fintype.card K = 4 ^ e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $n=1+4^{e-2}+4^{e-1}+2\\cdot4^e$.",
+      "id": "family-index",
+      "lean_fragment": "noncomputable def fk62Polynomial (K : Type) [Field K] (e : ℕ) : Polynomial K :=\n  fk62Trace K (e - 1) * fk62Trace K e +\n    fk62Trace K 2 ^ (4 ^ (e - 2)) * fk62Trace K (e - 1) +\n    fk62Trace K e ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S_j(X)=\\sum_{i=0}^{j-1}X^{q^i}$ and $S_0=0$.",
+      "id": "trace-sum",
+      "lean_fragment": "noncomputable def fk62Trace (K : Type) [Field K] (j : ℕ) : Polynomial K :=\n  ∑ i ∈ Finset.range j, (Polynomial.X : Polynomial K) ^ (4 ^ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{e-1}(X)S_e(X)",
+      "id": "first-summand",
+      "lean_fragment": "fk62Trace K (e - 1) * fk62Trace K e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_2(X)^{4^{e-2}}S_{e-1}(X)",
+      "id": "second-summand",
+      "lean_fragment": "fk62Trace K 2 ^ (4 ^ (e - 2)) * fk62Trace K (e - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_e(X)^2",
+      "id": "third-summand",
+      "lean_fragment": "fk62Trace K e ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutes $K$",
+      "id": "permutation",
+      "lean_fragment": "Function.Bijective (fk62Polynomial K e).eval",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such degree and field the polynomial $g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ permutes $K$ if and only if $e=3$.",
+      "id": "exact-classification",
+      "lean_fragment": "(Function.Bijective (fk62Polynomial K e).eval ↔ e = 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-83cd0aadc5046193b55ff9cf9ea38430647317a8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states both directions of the classification for every field of the required order. The displayed polynomial permutes the field exactly in extension degree three.",
+      "credit": "Neranga Fernando and Bhitali Kousik posed Question 6.2 and recorded the degree-three example in their table. The fixed Trureturing theorem gives the full classification.",
+      "motivation": "Fernando and Kousik ask which extension degrees make this family of polynomials permute a finite field over the four-element field.",
+      "statement": "In *A further study of polynomial* $g_{n,q}$ *over finite fields*, Fernando and Kousik ask which extension degrees make the displayed polynomial a permutation of the field.\n\nThe pinned Trureturing theorem gives the following classification. For every such degree and field the polynomial $g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ permutes $K$ if and only if $e=3$.",
+      "title": "Fernando–Kousik Question 6.2 on quartic trace permutations"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个符合阶数要求的有限域陈述分类的两个方向。所列多项式恰在扩张次数为三时置换该域。",
+      "credit": "Neranga Fernando 和 Bhitali Kousik 提出第 6.2 题，并在附表记录三次扩张的实例。固定的 Trureturing 定理给出完整分类。",
+      "motivation": "Fernando 和 Kousik 问，在四元域的哪些扩张次数下，这族多项式会置换整个有限域。",
+      "statement": "在《有限域上多项式 $g_{n,q}$ 的进一步研究》中，Fernando 与 Kousik 问所列多项式在哪些扩张次数下是置换多项式。\n\n固定版本的 Trureturing 定理给出下面的完整判据。 对每个这样的次数和有限域，$g_{n,4}(X)=S_{e-1}(X)S_e(X)+S_2(X)^{4^{e-2}}S_{e-1}(X)+S_e(X)^2$ 在 $K$ 上的求值为双射，当且仅当 $e=3$。",
+      "title": "Fernando–Kousik 第 6.2 题 四元迹多项式的置换次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-044202-2E31-QuarticTracePermutationOnlyInDegreeThree",
+  "review_scope": {
+    "boundary_cases": "e=0,1,2 在蕴含前件之外。e=3 时 n=149、|K|=64、e−2=1、e−1=2。e=4 表示合法而不置换的最小次数。小奇数 5、7、9 和从 11 起的大奇数连同所有合格偶数给出正分支之外的完整划分。S_0 是空和。",
+    "correspondence": {
+      "conclusion": "对每个合格 e 和 K，所列多项式的 K 到 K 求值为双射当且仅当 e=3。该条件是对原题的完整回答，记录于固定的 Trureturing 定理。 https://github.com/the-omega-institute/trureturing/blob/e6b7d56fa9559f9bb69902f93f2128ae2324009c/D5/S3/Arith/FiniteFields/QuarticTraceDegreeThree.lean#L412-L439",
+      "correspondence": "README 第 5、7、15、29、31 行与管理端中英题面和 Target 第 5–16 行相符。英文题面使用固定 PDF 正式题名的原词和数学下标，中文对应译为《有限域上多项式 g_{n,q} 的进一步研究》。两种语言都先转述原问，再明示完整判据出自固定 Trureturing 定理。有限域同阶唯一性将原文的标准 F_{4^e} 与任意 K 对齐，冻结式使用同一三项式的求值双射性。",
+      "definitions": "原文第 1 页把置换多项式定义为其求值映射置换该有限域，式 (1.1) 给出 g_{n,q} 的定义。第 3 页定义 S_j 为 j 项幂和，S₀=0，S_e 求值为到基域的迹。第 17 页直接写出所需族成员的三项表示。 https://arxiv.org/pdf/2606.01037v1#page=1 https://arxiv.org/pdf/2606.01037v1#page=3",
+      "hypotheses": "q 固定为 4，e 为任意大于 2 的整数，K 为任意恰含 4^e 元素的有限域。n 随 e 由所列式确定。特征二由域阶推出。",
+      "reviewer": "site-review-SCzR2IkDhdU0F-GYJUtsbtOgDanKDNGmx6d-ptPSUO4",
+      "scope": "范围为 Fernando–Kousik 第 6.2 题。原题问所有 e>2 的条件，附表只提供 e=3、n=149 的同族实例，固定 Lean 声明给出全部 e>2 的充要条件。He 的后续书面材料讨论第 6.4、6.1、6.3 和 3.7 题。",
+      "source_statement": "Fernando 与 Kousik 在 arXiv:2606.01037v1 印刷及 PDF 第 17 页第 6.2 题写出 q=4、n=1·q⁰+1·q^{e−2}+1·q^{e−1}+2·q^e、e>2 及三项多项式，然后问 “Find conditions on e for which g_{n,q} is a PP of F_{q^e}.” 引句保留原文用语，数学下标按行内记法转写。 https://arxiv.org/pdf/2606.01037v1#page=17"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Field、Fintype、Finset.range、Polynomial.X、Polynomial.eval 和 Function.Bijective。固定上游另用有限域特征和 Frobenius、三次左逆、有限域二元证书以及导入的大奇数碰撞定理。上游文件只作为本题声明及证明结构的证据。",
+    "domains": "e∈{3,4,…}，S_j 的长度 j∈ℕ。多项式运算在 K[X] 进行，定义域及值域为同一有限域 K，|K|=4^e。e 和多项式幂的指数在 Lean 中为自然数。",
+    "nonvacuity": "每个合法的 e 均有同阶有限域。e=3 的逆函数证书给出正分支，表一的 e=3、n=149 记录一个该分支实例。e=4 时 0 和 1 都映到 0，给出负分支实例。",
+    "preparer": "site-publication-83cd0aadc5046193b55ff9cf9ea38430647317a8",
+    "reviewer": "site-review-SCzR2IkDhdU0F-GYJUtsbtOgDanKDNGmx6d-ptPSUO4",
+    "source_sha256": "9fb7ee91a2fc6e1f10a140ff050aed613f31d0da14f245780b46239c76c2cbc4",
+    "target_digest": "c17a9ff6883963de88f7fc8587b3e94ec0438219bf4fb27ee30e1a9d8778cfaf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neranga Fernando",
+      "Bhitali Kousik"
+    ],
+    "locator": "Question 6.2, printed and PDF page 17, complete question and displayed polynomial",
+    "path": "README.md",
+    "prior_credit": "Neranga Fernando and Bhitali Kousik posed the question. The original table records the degree-three example. The fixed Trureturing declaration gives the full equivalence.",
+    "revision": "83cd0aadc5046193b55ff9cf9ea38430647317a8",
+    "sha256": "9fb7ee91a2fc6e1f10a140ff050aed613f31d0da14f245780b46239c76c2cbc4"
+  },
+  "source_digest": "9fb7ee91a2fc6e1f10a140ff050aed613f31d0da14f245780b46239c76c2cbc4",
+  "sources": {
+    "README.md": {
+      "sha256": "9fb7ee91a2fc6e1f10a140ff050aed613f31d0da14f245780b46239c76c2cbc4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def fk62Trace (K : Type) [Field K] (j : ℕ) : Polynomial K :=\n  ∑ i ∈ Finset.range j, (Polynomial.X : Polynomial K) ^ (4 ^ i)\n\nnoncomputable def fk62Polynomial (K : Type) [Field K] (e : ℕ) : Polynomial K :=\n  fk62Trace K (e - 1) * fk62Trace K e +\n    fk62Trace K 2 ^ (4 ^ (e - 2)) * fk62Trace K (e - 1) +\n    fk62Trace K e ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K] (e : ℕ),\n    2 < e → Fintype.card K = 4 ^ e →\n    (Function.Bijective (fk62Polynomial K e).eval ↔ e = 3)\n",
+    "state": "preparing",
+    "target_digest": "c17a9ff6883963de88f7fc8587b3e94ec0438219bf4fb27ee30e1a9d8778cfaf"
+  },
+  "target_id": "proposition"
+}
